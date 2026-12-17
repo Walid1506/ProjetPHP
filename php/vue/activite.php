@@ -269,10 +269,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <?php foreach ($activites as $activite): ?>
             <div class="col-md-4">
                 <div class="card p-3 shadow">
-                    <h5 class="card-title"><?= $activite['nom'] ?? 'Nom indisponible' ?></h5>
-                    <p class="card-text"><?= $activite['description'] ?? 'Description indisponible' ?></p>
-                    <p class="card-text"><strong>Date :</strong> <?= $activite['Dates'] ?? 'Date indisponible' ?></p>
-                    <p class="card-text"><strong>Lieu :</strong> <?= $activite['lieu'] ?? 'Lieu indisponible' ?></p>
+                    <h5 class="card-title"><?= e($activite['nom'] ?? 'Nom indisponible') ?></h5>
+                    <p class="card-text"><?= e($activite['description'] ?? 'Description indisponible') ?></p>
+                    <p class="card-text"><strong>Date :</strong> <?= e($activite['Dates'] ?? 'Date indisponible') ?></p>
+                    <p class="card-text"><strong>Lieu :</strong> <?= e($activite['lieu'] ?? 'Lieu indisponible') ?></p>
                 </div>
             </div>
         <?php endforeach; ?>
@@ -288,10 +288,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <select id="idUtilisateur" name="idUtilisateur" required class="form-select">
                         <option value="">Sélectionner un utilisateur</option>
                         <?php foreach ($utilisateurs as $utilisateur): ?>
-                            <option value="<?= $utilisateur['idUtilisateur'] ?>" 
+                            <option value="<?= e($utilisateur['idUtilisateur']) ?>" 
                                 <?= (isset($_POST['idUtilisateur']) && $_POST['idUtilisateur'] == $utilisateur['idUtilisateur']) ? 'selected' : '' ?>>
-                                <?= $utilisateur['nom'] ?? 'Nom indisponible' ?> 
-                                <?= $utilisateur['prenom'] ?? 'Prénom indisponible' ?>
+                                <?= e($utilisateur['nom'] ?? 'Nom indisponible') ?> 
+                                <?= e($utilisateur['prenom'] ?? 'Prénom indisponible') ?>
                             </option>
                         <?php endforeach; ?>
                     </select>
@@ -301,16 +301,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <select id="idActivite" name="idActivite" required class="form-select">
                         <option value="">Sélectionner une activité</option>
                         <?php foreach ($activites as $activite): ?>
-                            <option value="<?= $activite['idActivite'] ?>"
+                            <option value="<?= e($activite['idActivite']) ?>"
                                 <?= (isset($_POST['idActivite']) && $_POST['idActivite'] == $activite['idActivite']) ? 'selected' : '' ?>>
-                                <?= $activite['nom'] ?? 'Nom indisponible' ?>
+                                <?= e($activite['nom'] ?? 'Nom indisponible') ?>
                             </option>
                         <?php endforeach; ?>
                     </select>
                 </div>
                 <button type="submit" class="btn btn-primary w-100 fw-bold">S'inscrire</button>
                 <?php if ($message): ?>
-                    <div class="mt-3 text-center <?= $messageClass ?>"><?= $message ?></div>
+                    <div class="mt-3 text-center <?= e($messageClass) ?>"><?= e($message) ?></div>
                 <?php endif; ?>
             </form>
         </div>
