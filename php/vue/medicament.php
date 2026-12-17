@@ -1,9 +1,9 @@
 <?php
-// Définir l'URL de base de l'API
-define('API_BASE_URL', 'http://localhost/php/api/apiMed.php');
+// URL de l'API médicaments (API_BASE_URL est définie dans config.php)
+$api_med = API_BASE_URL . 'apiMed.php';
 
 // URL pour récupérer les médicaments
-$api_url = API_BASE_URL . "?type=medicaments";
+$api_url = $api_med . "?type=medicaments";
 
 // Récupérer les données de l'API
 $response = @file_get_contents($api_url);
@@ -198,7 +198,7 @@ if (!$medicaments || !is_array($medicaments)) {
                     // Récupérer les interactions pour ce médicament
                     if (isset($medicament['idMedicament'])) {
                         $idMedicament = $medicament['idMedicament'];
-                        $interactions_url = API_BASE_URL . "?type=interactions&idMedicament=" . urlencode($idMedicament);
+                        $interactions_url = $api_med . "?type=interactions&idMedicament=" . urlencode($idMedicament);
                         $response_interactions = @file_get_contents($interactions_url);
 
                         if ($response_interactions === FALSE) {

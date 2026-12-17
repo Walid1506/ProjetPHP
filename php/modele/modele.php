@@ -1,6 +1,6 @@
 <?php
 function selectMedicament(){
-    $url='http://localhost/php/apiMed.php';
+    $url=API_BASE_URL . 'apiMed.php';
     $options = array(
         'http' => array(
             'header' => "Content-Type: application/x-www-form-urlencoded\r\n",
@@ -13,7 +13,7 @@ function selectMedicament(){
     return $medicament;
 }
 function selectActivite() {
-    $url = 'http://localhost/php/apiAct.php';
+    $url = API_BASE_URL . 'apiAct.php';
     
     // Configuration du contexte pour la requête HTTP
     $options = array(
@@ -46,7 +46,7 @@ function selectActivite() {
     return $activite;
 }
 function insertInscription($idUtilisateur, $idActivite) {
-    $url = 'http://localhost/php/apiIns.php';  // L'URL de l'API
+    $url = API_BASE_URL . 'apiIns.php';  // L'URL de l'API
 
     // Préparer les données à envoyer via POST
     $data = array(
@@ -83,7 +83,7 @@ function insertInscription($idUtilisateur, $idActivite) {
 
 
 function selectUtil() {
-    $url = 'http://localhost/php/apiUtil.php';
+    $url = API_BASE_URL . 'apiUtil.php';
     
     // Configuration du contexte pour la requête HTTP
     $options = array(

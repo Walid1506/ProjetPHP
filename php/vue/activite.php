@@ -1,6 +1,5 @@
 <?php
-// Définir les URLs de l'API
-define('API_BASE_URL', 'http://localhost/php/api/');
+// URLs de l'API (API_BASE_URL est définie dans config.php)
 $api_activites = API_BASE_URL . 'apiAct.php';
 $api_utilisateurs = API_BASE_URL . 'apiUtil.php';
 $api_inscriptions = API_BASE_URL . 'apiIns.php';

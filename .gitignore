@@ -1,0 +1,8 @@
+# Configuration locale (identifiants de base de données)
+php/config.local.php
+
+# Fichiers système et éditeurs
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
