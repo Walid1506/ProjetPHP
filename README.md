@@ -2,7 +2,7 @@
 
 Application web du **laboratoire pharmaceutique GSB** (Galaxy Swiss Bourdin), cas d'étude du BTS SIO. Elle présente le catalogue de médicaments avec leurs interactions et permet d'inscrire les utilisateurs aux activités du laboratoire (conférences, séminaires).
 
-> Projet d'équipe réalisé en mars–avril 2025 par **Walid, Yanis et Hawed** (BTS SIO). Dossier de conception (MCD/MLD, backlog, charte graphique, enchaînement des écrans) dans le dépôt [Projets-SIO](https://github.com/Walid1506/Projets-SIO).
+> Projet d'équipe réalisé en mars–avril 2025 par **Walid, Yanis et Hawed** (BTS SIO). Le dossier de conception complet (gestion de projet agile, MCD/MLD, enchaînement des écrans, charte graphique) est dans [`docs/`](docs).
 
 ## Fonctionnalités
 
