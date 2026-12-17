@@ -50,7 +50,7 @@ function getActivite($id)
 {
     global $conn;
     // Utiliser une condition WHERE pour récupérer l'activité par son ID
-    $query = "SELECT * FROM activite WHERE id = :id"; 
+    $query = "SELECT * FROM activite WHERE idActivite = :id";
     try {
         $stmt = $conn->prepare($query);
         $stmt->bindParam(':id', $id, PDO::PARAM_STR);
