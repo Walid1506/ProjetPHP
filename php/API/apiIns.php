@@ -1,7 +1,5 @@
 <?php
 header("Content-Type: application/json");
-error_reporting(E_ALL);
-ini_set('display_errors', 1);
 
 // Vérification méthode HTTP
 $request_method = $_SERVER["REQUEST_METHOD"];
@@ -11,30 +9,7 @@ if ($request_method !== 'POST') {
     exit;
 }
 
-// Mode test
-if (isset($_GET['test'])) {
-    die(json_encode([
-        'success' => true,
-        'message' => 'API fonctionnelle',
-        'request_method' => $request_method,
-        'post_data' => $_POST,
-        'input_data' => file_get_contents('php://input')
-    ]));
-}
-
 include("db_connect.php");
-
-// Test connexion DB
-try {
-    $conn->query("SELECT 1");
-} catch (Exception $e) {
-    echo json_encode([
-        'success' => false,
-        'message' => 'Échec de la connexion à la base de données',
-        'error' => $e->getMessage()
-    ]);
-    exit;
-}
 
 // Traitement des données
 try {
@@ -48,11 +23,11 @@ try {
 
     // Validation
     if (empty($data)) {
-        throw new Exception("Aucune donnée reçue");
+        throw new InvalidArgumentException("Aucune donnée reçue");
     }
 
     if (empty($data['idUtilisateur']) || empty($data['idActivite'])) {
-        throw new Exception("Champs requis manquants : idUtilisateur et idActivite");
+        throw new InvalidArgumentException("Champs requis manquants : idUtilisateur et idActivite");
     }
 
     // Vérification existence
@@ -60,7 +35,7 @@ try {
     $check->execute([$data['idUtilisateur'], $data['idActivite']]);
     
     if ($check->fetch()) {
-        throw new Exception("Vous êtes déjà inscrit à cette activité");
+        throw new InvalidArgumentException("Vous êtes déjà inscrit à cette activité");
     }
 
     // Insertion
@@ -75,10 +50,19 @@ try {
     } else {
         throw new Exception("Erreur lors de l'inscription");
     }
-} catch (Exception $e) {
+} catch (InvalidArgumentException $e) {
+    // Erreur de saisie : le message est destiné à l'utilisateur
+    http_response_code(400);
     echo json_encode([
         'success' => false,
-        'message' => $e->getMessage(),
-        'received_data' => $data ?? null
+        'message' => $e->getMessage()
+    ]);
+} catch (Exception $e) {
+    // Erreur technique : détail dans les logs, message générique au client
+    error_log('GSB apiIns.php : ' . $e->getMessage());
+    http_response_code(500);
+    echo json_encode([
+        'success' => false,
+        'message' => "Erreur lors de l'inscription"
     ]);
 }

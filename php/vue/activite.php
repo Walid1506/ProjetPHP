@@ -11,7 +11,9 @@ function callAPI($url, $postData = null) {
             'http' => [
                 'header'  => "Content-type: application/x-www-form-urlencoded\r\n",
                 'method'  => 'POST',
-                'content' => http_build_query($postData)
+                'content' => http_build_query($postData),
+                // Lire aussi le corps des réponses 400/500 (message d'erreur JSON)
+                'ignore_errors' => true
             ]
         ];
         $context = stream_context_create($options);

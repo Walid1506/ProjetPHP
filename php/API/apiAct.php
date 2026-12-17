@@ -42,7 +42,8 @@ function getActivites()
         }
     } catch (Exception $e) {
         header("HTTP/1.0 500 Internal Server Error");
-        echo json_encode(["message" => "An error occurred while fetching activities.", "error" => $e->getMessage()]);
+        error_log("GSB " . basename(__FILE__) . " : " . $e->getMessage());
+        echo json_encode(["message" => "An error occurred while fetching activities."]);
     }
 }
 
@@ -71,7 +72,8 @@ function getActivite($id)
         }
     } catch (Exception $e) {
         header("HTTP/1.0 500 Internal Server Error");
-        echo json_encode(["message" => "An error occurred while fetching the activity.", "error" => $e->getMessage()]);
+        error_log("GSB " . basename(__FILE__) . " : " . $e->getMessage());
+        echo json_encode(["message" => "An error occurred while fetching the activity."]);
     }
 }
 ?>

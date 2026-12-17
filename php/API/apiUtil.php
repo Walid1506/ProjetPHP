@@ -22,7 +22,8 @@ switch ($request_method) {
 function getUtilisateurs()
 {
     global $conn;
-    $query = "SELECT * FROM utilisateur"; // Récupérer tous les utilisateurs
+    // Colonnes publiques uniquement : le mot de passe (mdp) ne quitte jamais la base
+    $query = "SELECT idUtilisateur, nom, prenom, email FROM utilisateur";
     try {
         $stmt = $conn->prepare($query);
         $stmt->execute();
@@ -42,7 +43,8 @@ function getUtilisateurs()
         }
     } catch (Exception $e) {
         header("HTTP/1.0 500 Internal Server Error");
-        echo json_encode(["message" => "An error occurred while fetching users.", "error" => $e->getMessage()]);
+        error_log("GSB " . basename(__FILE__) . " : " . $e->getMessage());
+        echo json_encode(["message" => "An error occurred while fetching users."]);
     }
 }
 
@@ -50,7 +52,7 @@ function getUtilisateur($id)
 {
     global $conn;
     // Utiliser une condition WHERE pour récupérer l'utilisateur par son ID
-    $query = "SELECT * FROM utilisateur WHERE idUtilisateur = :id"; 
+    $query = "SELECT idUtilisateur, nom, prenom, email FROM utilisateur WHERE idUtilisateur = :id";
     try {
         $stmt = $conn->prepare($query);
         $stmt->bindParam(':id', $id, PDO::PARAM_STR); // Utilisation de PARAM_STR pour l'ID qui est une chaîne de caractères
@@ -71,7 +73,8 @@ function getUtilisateur($id)
         }
     } catch (Exception $e) {
         header("HTTP/1.0 500 Internal Server Error");
-        echo json_encode(["message" => "An error occurred while fetching the user.", "error" => $e->getMessage()]);
+        error_log("GSB " . basename(__FILE__) . " : " . $e->getMessage());
+        echo json_encode(["message" => "An error occurred while fetching the user."]);
     }
 }
 

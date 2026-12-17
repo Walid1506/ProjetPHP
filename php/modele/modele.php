@@ -62,7 +62,8 @@ function insertInscription($idUtilisateur, $idActivite) {
         'http' => array(
             'header'  => "Content-Type: application/x-www-form-urlencoded\r\n",
             'method'  => 'POST',
-            'content' => $data_string  // Les données envoyées dans la requête POST
+            'content' => $data_string,  // Les données envoyées dans la requête POST
+            'ignore_errors' => true     // Récupère aussi le message JSON des réponses 400/500
         )
     );
 
